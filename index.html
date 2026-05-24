@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Una carta digital de amor a través de la distancia entre Nicolas y Juliana. Conectando Colombia y España con amor infinito.">
+    <title>Nuestra Historia — Nicolas & Juliana</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Floating Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Header & Toggle -->
+    <header class="main-header">
+        <div class="logo">
+            <span class="heart-icon">♥</span> N & J
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">
+            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="badge fade-in">Madrid ✈ Bogotá</span>
+                <h1 class="main-title fade-in">Nicolas & Juliana</h1>
+                <p class="subtitle fade-in">La distancia separa cuerpos, jamás corazones.</p>
+                <div class="connection-line-container fade-in">
+                    <span class="city">España</span>
+                    <div class="pulse-line">
+                        <span class="plane">✈</span>
+                    </div>
+                    <span class="city">Colombia</span>
+                </div>
+            </div>
+            <div class="scroll-indicator fade-in">
+                <span>Desliza para ver nuestra historia</span>
+                <div class="arrow"></div>
+            </div>
+        </section>
+
+        <!-- Time & Distance Dashboard -->
+        <section class="dashboard-section fade-in">
+            <h2 class="section-title">El Tiempo que Nos Une</h2>
+            <p class="section-subtitle">Contando cada segundo hasta nuestro próximo abrazo.</p>
+            
+            <div class="dashboard-grid">
+                <!-- Days Since Counter Card -->
+                <div class="dashboard-card counter-card glass">
+                    <h3 class="card-title">Tiempo Compartido</h3>
+                    <div id="countdown" class="countdown-container">
+                        <div class="time-block">
+                            <span id="days" class="time-val">00</span>
+                            <span class="time-lbl">Días</span>
+                        </div>
+                        <div class="time-block">
+                            <span id="hours" class="time-val">00</span>
+                            <span class="time-lbl">Horas</span>
+                        </div>
+                        <div class="time-block">
+                            <span id="minutes" class="time-val">00</span>
+                            <span class="time-lbl">Minutos</span>
+                        </div>
+                        <div class="time-block">
+                            <span id="seconds" class="time-val">00</span>
+                            <span class="time-lbl">Segundos</span>
+                        </div>
+                    </div>
+                    <p class="anniversary-footer">Desde el 14 de Febrero de 2026</p>
+                </div>
+
+                <!-- World Clocks Card -->
+                <div class="dashboard-card clocks-card glass">
+                    <h3 class="card-title">Nuestras Horas</h3>
+                    <div class="clocks-container">
+                        <div class="clock-item">
+                            <div class="digital-clock-display-wrap">
+                                <div class="digital-clock-display" id="esp-time-large">00:00:00</div>
+                            </div>
+                            <span class="clock-name">Nicolas (España)</span>
+                            <span id="esp-digital" class="clock-digital">CEST (UTC+2)</span>
+                        </div>
+                        <div class="clock-item">
+                            <div class="digital-clock-display-wrap">
+                                <div class="digital-clock-display" id="col-time-large">00:00:00</div>
+                            </div>
+                            <span class="clock-name">Juliana (Colombia)</span>
+                            <span id="col-digital" class="clock-digital">COT (UTC-5)</span>
+                        </div>
+                    </div>
+                    <div class="timezone-diff">
+                        <p id="tz-diff-text">España está 7 horas por delante de Colombia</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section fade-in">
+            <h2 class="section-title">El Hilo de Nuestra Historia</h2>
+            <p class="section-subtitle">Momentos que definieron el camino de nuestras vidas.</p>
+
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <!-- Hito 1 -->
+                <div class="timeline-item left-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass">
+                        <div class="timeline-date">14 de Febrero de 2026</div>
+                        <h3 class="timeline-title">El día que dijiste sí</h3>
+                        <p class="timeline-desc">El día que con muchos nervios me atreví a proponer y hacer algo que nunca había hecho, esperando que fuera lo más bonito del mundo para que tu primer sí fuera algo que siempre recordarás.</p>
+                    </div>
+                </div>
+
+                <!-- Hito 2 -->
+                <div class="timeline-item right-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass">
+                        <div class="timeline-date">Marzo de 2026</div>
+                        <h3 class="timeline-title">Empieza la cuenta regresiva</h3>
+                        <p class="timeline-desc">Por más peleas, disgustos y pensamientos de duda sobre nuestro futuro, decidimos seguir y planear cómo sería todo para que saliera de la mejor forma.</p>
+                    </div>
+                </div>
+
+                <!-- Hito 3 -->
+                <div class="timeline-item left-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass">
+                        <div class="timeline-date">Abril de 2026</div>
+                        <h3 class="timeline-title">La Prueba del Destino</h3>
+                        <p class="timeline-desc">Cuando ya sentíamos que todo estaba muy cerca y el tiempo, por más que iba lento, no se detenía; donde teníamos que empezar a tomar decisiones contundentes para saber cómo sería este futuro y lo que faltaba.</p>
+                    </div>
+                </div>
+
+                <!-- Hito 4 -->
+                <div class="timeline-item right-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass">
+                        <div class="timeline-date">Mayo de 2026</div>
+                        <h3 class="timeline-title">Último tirón</h3>
+                        <p class="timeline-desc">Una conversación que en una cita a solas teníamos que tener porque, por más seguros que nos hacíamos sentir en texto, tenía que verte a la cara y tener esa conversación que tanto prolongamos, pero que entre lágrimas tenía que decirte.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carta Especial Section -->
+        <section class="letter-section fade-in">
+            <h2 class="section-title">Algo Especial para Ti</h2>
+            <p class="section-subtitle">Haz clic en el sobre para leer mis palabras más sinceras.</p>
+            
+            <div class="envelope-wrapper">
+                <div class="envelope-container" id="envelope">
+                    <div class="envelope-back"></div>
+                    <div class="letter-preview">
+                        <p>De: Nicolas</p>
+                        <p>Para: Juliana</p>
+                    </div>
+                    <div class="envelope-paper-card" id="paper-card">
+                        <div class="letter-content-inner">
+                            <span class="letter-heart">❤</span>
+                            <h2>Hola, mi amor, mi hermosa niña</h2>
+                            <p class="letter-paragraph">
+                                Palabras van, palabras vienen, pero siempre te diré lo mucho que te amo, que quiero compartir contigo esta vida y más, y que contigo me siento muy seguro porque me das paz y el amor que quiero. Te amo tanto, mi niña hermosa, y mi amor, como en las conversaciones que hemos tenido, sé que todo esto que está pasando es muy difícil y complicado. Siempre habrá solución para todo, nada es imposible, porque si lo fuera hace mucho hubiésemos dicho que no.
+                            </p>
+                            <p class="letter-paragraph">
+                                Eres la persona por la cual me arriesgo a que todo salga y comenzar una vida nueva a tu lado, porque quiero lo mejor para los dos. Quiero que todo se nos dé y que en un futuro la gente diga: "esa pareja, no la veía junta por mucho tiempo y ahora están literalmente en otro país siendo exitosos". Lo hablo por mí y por ti, porque quiero que sigas cumpliendo tus metas y estar de tu manita para acompañarte, porque eres la persona que más admiro en este mundo.
+                            </p>
+                            <p class="letter-paragraph">
+                                No te había entregado esto antes porque faltaba hoy terminar de redactarlo, y que al salir tu abuelita me deseara la mejor de las suertes lo sentí de la manera más bonita; que aún en mi familia nadie lo ha hecho, y entre nostalgia no supe cómo responderle.
+                            </p>
+                            <p class="letter-paragraph">
+                                Y con nuestra conversación de ayer, entre muchas lágrimas las cuales intenté ocultar, quiero que veas el miedo que tengo de todo lo nuevo que va a pasar y que aun así sigo fuerte, porque sé que vendrán mejores tiempos y espero que también sean a mi lado. Y como te dije, quiero dejar una huella en tu vida, sigamos o no, porque no quiero ser solo ese ex del pasado y ya, sino que de verdad deje una huella positiva en tu vida. Obvio, eso si llegamos a dejarlo, pero como no — quiero seguir cultivando las mejores cosas en tu vida, porque lo mereces y porque quiero que seas la envidia de todas, mi amor.
+                            </p>
+                            <p class="letter-signature">
+                                Te amo,<br>
+                                <strong>Nicolas</strong>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap"></div>
+                </div>
+            </div>
+
+            <!-- Letter Overlay Modal for Mobile and Easy Close -->
+            <div class="letter-overlay" id="letter-overlay">
+                <div class="letter-modal glass">
+                    <button class="close-btn" id="close-letter" aria-label="Cerrar carta">&times;</button>
+                    <div class="letter-modal-body" id="modal-body">
+                        <!-- Cloned content goes here via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p class="footer-dist">España <span class="heart-pulse">♥</span> Colombia</p>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
